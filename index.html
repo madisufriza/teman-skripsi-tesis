@@ -2926,9 +2926,10 @@ function petaGap(teks,objek,m,z){
   const metode=bar.map(b=>(b[3]||'').toLowerCase()).filter(Boolean);
   const pop=bar.map(b=>(b[4]||'').toLowerCase()).filter(Boolean);
   const gap=[];
-  const kontra=hasil.some(h=>/tidak signifikan|negatif|tidak berpengaruh/.test(h));
-  const searah=hasil.some(h=>/signifikan|positif|berpengaruh/.test(h));
-  if(kontra&&searah) gap.push('Evidence Gap (Miles, 2017): hasil penelitian terdahulu saling bertentangan. Jadikan pertentangan ini dasar latar belakangmu.');
+  const kelas=h=>{if(/tidak\s+(signifikan|berpengaruh|ada pengaruh)/.test(h))return 'ns';if(/negatif/.test(h))return 'neg';if(/positif|signifikan|berpengaruh/.test(h))return 'pos';return null};
+  const ada=k=>hasil.map(kelas).includes(k);
+  const bertentangan=(ada('ns')&&(ada('pos')||ada('neg')))||(ada('pos')&&ada('neg'));
+  if(bertentangan) gap.push('Evidence Gap (Miles, 2017): hasil penelitian terdahulu saling bertentangan. Jadikan pertentangan ini dasar latar belakangmu.');
   if(metode.length>=2&&new Set(metode).size===1) gap.push('Methodological Gap (Miles, 2017): semua penelitian memakai metode yang sama ('+metode[0]+'). Pertimbangkan pendekatan atau desain lain.');
   const kataObjek=(objek||'').toLowerCase().split(/\s+/)[0];
   if(kataObjek&&pop.length&&!pop.some(p=>p.includes(kataObjek))) gap.push('Population Gap (Miles, 2017): objek '+objek+' belum tampak pada populasi penelitian terdahulu.');
@@ -2971,8 +2972,11 @@ const SUMBER_BIDANG={
   manajemen:[['Data perdagangan, ekspor, impor','Kemendag (Satu Data Perdagangan)','satudata.kemendag.go.id'],['Struktur industri, ketenagakerjaan, demografi','BPS','bps.go.id'],['Data lintas sektor','Satu Data Indonesia','data.go.id']],
   pendidikan:[['Data sekolah, peserta didik, guru','Kemendikdasmen (Portal Data)','data.kemendikdasmen.go.id']],
   kesehatan:[['Prevalensi penyakit dan gizi','Badan Kebijakan Pembangunan Kesehatan (Survei Kesehatan Indonesia)','badankebijakan.kemkes.go.id'],['Akses fasilitas kesehatan','Kemenkes (Layanan Data)','layanandata.kemkes.go.id']],
-  hukum:[['Peraturan perundang-undangan','Peraturan BPK (JDIH)','peraturan.bpk.go.id']]
+  hukum:[['Peraturan perundang-undangan','Peraturan BPK (JDIH)','peraturan.bpk.go.id']],
+  umum:[['Data sosial dan ekonomi wilayah','BPS','bps.go.id'],['Data lintas sektor','Satu Data Indonesia','data.go.id'],['Penelitian terdahulu (jurnal nasional)','SINTA','sinta.kemdiktisaintek.go.id'],['Penelitian terdahulu (jurnal nasional)','GARUDA','garuda.kemdiktisaintek.go.id']]
 };
+// Setiap jurusan di Pilih topik dipetakan ke satu kelompok sumber. Jurusan tanpa sumber khusus memakai 'umum'.
+const KELOMPOK_JURUSAN={'Ekonomi Pembangunan':'ekonomi','Manajemen':'manajemen','Akuntansi':'ekonomi','Bisnis dan Keuangan':'ekonomi','PGSD':'pendidikan','Hukum':'hukum','Psikologi':'umum','Ilmu Komunikasi':'umum','Ilmu Politik dan Sosial':'umum','Ilmu Komputer dan Informatika':'umum','Teknik Industri dan Sipil':'umum','Kesehatan Masyarakat dan Keperawatan':'kesehatan','Pertanian dan Agribisnis':'umum','Sastra dan Bahasa Inggris':'umum','Matematika dan Sains':'umum','Farmasi':'kesehatan','Kedokteran':'kesehatan'};
 function hasilRencana(v){
   const {x,y,m,z,objek,pend,jenjang,gapTeks,payung}=v;
   let h='<p class="grup">Kerangka penelitian</p>'+svgKerangka(x,y,m,z);
@@ -2985,7 +2989,7 @@ function hasilRencana(v){
   h+='<p class="grup">Kerangka teori dan kerangka konsep</p>'+fb('info',narasiKerangka(payung,x,y,m,z));
   mermaidTerakhir=mermaidModel(x,y,m,z);
   h+='<p class="grup">Diagram model (kode Mermaid)</p><pre class="bib">'+esc(mermaidTerakhir)+'</pre><div class="row"><button class="ghost" data-salin-mermaid="1">Salin kode Mermaid</button></div>';
-  h+='<p class="grup">Sumber data awal resmi (Bab 1)</p>'+(SUMBER_BIDANG[v.bidang]||[]).map(([k,n,u])=>fb('info',k+': '+n+' ('+u+')')).join('');
+  h+='<p class="grup">Sumber data awal resmi (Bab 1)</p>'+(SUMBER_BIDANG[KELOMPOK_JURUSAN[v.bidang]||'umum']||[]).map(([k,n,u])=>fb('info',k+': '+n+' ('+u+')')).join('');
   h+='<p class="tok">Angka dari sumber ini harus kamu ambil sendiri dari situs resminya. Aplikasi tidak menampilkan angka otomatis.</p>';
   return h+'<p class="tok">Ini panduan berbasis aturan dan basis teori terbatas. Baca dan verifikasi setiap teori sebelum dikutip.</p>';
 }
@@ -3016,6 +3020,7 @@ $('#susun-judul').onclick=async()=>{
 };
 
 // ---------- analisis, pembahasan, penutup; instrumen dan blueprint (berbasis aturan) ----------
+$('#r-bidang').innerHTML=JURUSAN.map(j=>`<option value="${esc(j)}">${esc(j)}</option>`).join('');
 let mermaidTerakhir='';
 const GRAND_TEORI={tpb:'Theory of Planned Behavior (Ajzen, 1991)',tam:'Technology Acceptance Model (Davis, 1989)',set:'Social Exchange Theory (Blau, 1964)',agency:'Agency Theory (Jensen & Meckling, 1976)',rbv:'Resource-Based View (Barney, 1991)',signaling:'Signaling Theory (Spence, 1973)',expectancy:'Expectancy Theory (Vroom, 1964)',stakeholder:'Stakeholder Theory (Freeman, 1984)'};
 function hierarkiTeori(payung,x,y,m,z){
