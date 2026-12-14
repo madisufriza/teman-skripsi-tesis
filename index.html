@@ -77,14 +77,23 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 .topik-pilih.aktif .no{background:var(--blue);color:#fff}
 .grup{font-weight:700;font-size:14px;color:#334155;margin:18px 0 4px}
 @media (max-width:560px){main{padding:20px 14px 48px}.sheet{padding:18px}h1{font-size:23px}.row .primary,.row .ghost,.row .wa{width:100%}.tabs{flex-wrap:wrap;overflow:visible}.tabs button{flex:1 1 calc(50% - 4px);min-width:0}}
+
+.besar{display:block;width:100%;text-align:center;font-size:20px;font-weight:700;padding:18px 20px;border-radius:16px;margin:14px 0}
+.mulai{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:16px;padding:16px 18px;margin:16px 0}
+.mulai-judul{font-weight:700;font-size:17px;color:#1E3A8A}
+.kartu-langkah{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+details summary{font-weight:700;font-size:16px;cursor:pointer;color:var(--navy)}
+details p{margin:8px 0;font-size:15px;line-height:1.55}
 </style>
 </head>
 <body>
 <main>
 <div class="brand"><div class="logo">TS</div><div><h1>Teman Skripsi-Tesis</h1><p class="lead">Alat cek dan latihan untuk skripsi dan tesis. Alat ini tidak menulis untuk kamu.</p></div></div>
-<div class="bar"><span class="pill" id="status">Belum aktif</span><a class="link" href="#" id="keluar" hidden>Keluar dari perangkat ini</a><a class="link" href="#" id="plan-btn">Cara berlangganan</a></div>
+<div class="bar"><span class="pill" id="status">Belum aktif</span><a class="link" href="#" id="keluar" hidden>Keluar dari perangkat ini</a></div>
+<div class="row"><a class="primary besar" id="plan-btn" href="#">Dapatkan Kode</a></div>
 <div class="plan" id="plan" hidden>
-<strong>Cara berlangganan</strong>
+<strong>Cara mendapatkan kode</strong>
 <ol>
 <li>Pilih paket:</li><ul style="margin:4px 0 8px;padding-left:18px"><li>Aplikasi, 7 hari: <b>Rp 14.900</b> <span class="tok" style="text-decoration:line-through">Rp 24.900</span></li><li>Bulanan, 30 hari: <b>Rp 29.900</b> <span class="tok" style="text-decoration:line-through">Rp 44.900</span></li><li>Tahunan, 365 hari: <b>Rp 149.900</b> <span class="tok" style="text-decoration:line-through">Rp 189.900</span></li></ul><li style="list-style:none;margin-left:-18px;color:#64748b;font-size:13px">Harga di atas adalah harga percobaan, dan dapat berubah.</li>
 <li>Transfer sesuai nominal ke rekening yang kami kirim.</li>
@@ -105,7 +114,16 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <div class="res" id="out-aktivasi"></div>
 </section>
 
+<div class="mulai" id="banner-panduan" hidden>
+<div class="mulai-judul">Baru pertama kali di sini?</div>
+<p>Baca panduan singkat dulu, supaya kamu tahu fungsi setiap tab dan hasilnya. Hanya butuh beberapa menit.</p>
+<div class="row"><a class="primary besar" id="buka-panduan" href="#">Buka panduan</a></div>
+<div class="row"><a class="ghost besar" id="unduh-banner" href="Buku_Panduan_Teman_Skripsi_Tesis.pdf" download>Unduh buku panduan (PDF)</a></div>
+<p class="tok" id="pesan-unduh-banner" hidden></p>
+<div class="row"><a class="link" href="#" id="sudah-paham">Saya sudah paham, jangan tampilkan lagi</a></div>
+</div>
 <nav class="tabs" role="tablist">
+<button role="tab" aria-selected="false" data-tab="panduan">Panduan</button>
 <button role="tab" aria-selected="true" data-tab="sitasi" style="--c:#1e3a5f">Cek sitasi</button>
 <button role="tab" aria-selected="false" data-tab="parafrase" style="--c:#0e7c6b">Parafrase</button>
 <button role="tab" aria-selected="false" data-tab="sidang" style="--c:#5b4b8a">Latihan sidang</button>
@@ -119,6 +137,88 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 <button role="tab" aria-selected="false" data-tab="instrumen">Instrumen</button>
 </nav>
 
+<section class="sheet tool" id="panduan" hidden>
+<h2>Panduan penggunaan</h2>
+<p class="note">Baca bagian ini sekali saja. Ketuk setiap judul untuk membuka penjelasannya.</p>
+<a class="primary besar" id="unduh-panduan" href="Buku_Panduan_Teman_Skripsi_Tesis.pdf" download>Unduh buku panduan (PDF)</a>
+<p class="tok" id="pesan-unduh-panduan" hidden></p>
+<div class="kartu-langkah"><b>Mulai dari sini</b>
+<ol>
+<li>Untuk memakai fitur gratis, langsung pilih tab yang diinginkan. Tidak perlu kode.</li>
+<li>Untuk fitur berkode, ketuk <b>Dapatkan Kode</b> di bagian atas, lalu ikuti langkahnya.</li>
+<li>Setelah kode diterima, masukkan di bagian Aktivasi.</li>
+</ol>
+</div>
+<p class="tok"><b>Versi gratis:</b> Cek sitasi, Referensi, Pengingat, dan Template sederhana.</p>
+
+<details><summary>Cek sitasi (gratis)</summary>
+<p><b>Untuk apa:</b> memeriksa daftar pustaka dan memberi contoh penulisan APA 7.</p>
+<p><b>Cara pakai:</b> tempel satu entri per baris, lalu klik <b>Cek sekarang</b>.</p>
+<p><b>Hasil:</b> ✓ berarti sudah sesuai, ✗ berarti perlu diperbaiki, • berarti informasi tambahan. Ada juga saran penulisan APA 7 untuk setiap entri, dan pemeriksaan keberadaan sumber (maksimal 10 entri pertama).</p>
+<p class="tok">"Tidak ditemukan" belum tentu berarti sumbernya salah. Buku dan skripsi sering tidak terdaftar di database jurnal.</p>
+</details>
+
+<details><summary>Referensi (gratis)</summary>
+<p><b>Untuk apa:</b> mengambil data resmi artikel dari DOI atau judul.</p>
+<p><b>Cara pakai:</b> tempel DOI atau judul, lalu klik <b>Ambil metadata</b>.</p>
+<p><b>Hasil:</b> penulisan APA 7, contoh kutipan, dan BibTeX. Ada tombol salin dan unduh file .bib untuk Zotero atau Mendeley.</p>
+</details>
+
+<details><summary>Pengingat (gratis)</summary>
+<p><b>Untuk apa:</b> mengingatkan target bab, bimbingan, atau tenggat.</p>
+<p><b>Cara pakai:</b> isi bab atau kegiatan, tanggal, dan jam, lalu klik <b>Tambahkan pengingat</b>.</p>
+<p><b>Hasil:</b> daftar pengingat dengan keterangan Hari ini, N hari lagi, atau Lewat N hari. Alarm berbunyi saat aplikasi terbuka. Untuk alarm yang tetap berbunyi saat aplikasi ditutup, pakai <b>Kalender HP</b>.</p>
+</details>
+
+<details><summary>Template (gratis, PPT premium berkode)</summary>
+<p><b>Untuk apa:</b> kerangka siap pakai untuk naskah dan presentasi.</p>
+<p><b>Cara pakai:</b> pilih jenis templat, lalu klik <b>Unduh templat</b>. Untuk PPT, pilih desain dulu. Tombol <b>Lihat pratinjau</b> menampilkan contohnya.</p>
+<p><b>Hasil:</b> file Word berisi daftar isi, daftar tabel, gambar, lampiran, dan daftar pustaka. File PowerPoint 11 slide untuk seminar proposal atau 13 slide untuk sidang. Desain Navy Akademik gratis, tiga desain lainnya berkode.</p>
+</details>
+
+<details><summary>Parafrase (berkode)</summary>
+<p><b>Untuk apa:</b> melihat seberapa mirip parafrasemu dengan sumber.</p>
+<p><b>Cara pakai:</b> tempel sumber dan parafrasemu (40 sampai 650 karakter), lalu klik <b>Cek parafrase</b>.</p>
+<p><b>Hasil:</b> persentase kemiripan. Di atas 50 persen berarti terlalu dekat. 25 sampai 50 persen berarti masih ada bagian yang mirip. Di bawah 25 persen berarti sudah cukup berbeda. Juga ada daftar frasa yang sama persis dan panduan menulis ulang.</p>
+<p class="tok">Aplikasi tidak menulis ulang parafrasemu. Tutup sumbermu, lalu tulis dengan kalimatmu sendiri.</p>
+</details>
+
+<details><summary>Latihan sidang (berkode)</summary>
+<p><b>Untuk apa:</b> berlatih menjawab pertanyaan penguji.</p>
+<p><b>Cara pakai:</b> pilih bab dan jenis penelitian, klik <b>Ambil pertanyaan</b>, tulis jawabanmu, lalu klik <b>Periksa jawaban</b>.</p>
+<p><b>Hasil:</b> lima pemeriksaan ✓ atau ✗: panjang jawaban, kesesuaian dengan inti pertanyaan, alasan, rujukan teori, dan keterbatasan.</p>
+</details>
+
+<details><summary>Pilih topik (berkode)</summary>
+<p><b>Untuk apa:</b> mencari ide topik dan jurnal rujukan per jurusan.</p>
+<p><b>Cara pakai:</b> pilih jurusan lalu salah satu topik, atau tulis kata kunci sendiri.</p>
+<p><b>Hasil:</b> rekomendasi jurnal yang sudah diperiksa, daftar jurnal internasional dan nasional, tombol <b>Buka sumber</b>, dan panduan cek status SINTA serta Scopus.</p>
+</details>
+
+<details><summary>Konsultasi (berkode)</summary>
+<p><b>Untuk apa:</b> memeriksa tulisanmu per bab dan bertanya dengan cepat.</p>
+<p><b>Cara pakai:</b> pilih bagian, tempel teksmu, lalu klik <b>Periksa tulisan</b>. Untuk pertanyaan, tulis di kolom Tanya jawab lalu klik <b>Tanya</b>.</p>
+<p><b>Hasil:</b> ringkasan ✓, ✗, dan •. Poin yang perlu dinilai langsung dihubungkan ke WhatsApp. Jawaban tanya jawab berisi panduan dan langkahnya.</p>
+</details>
+
+<details><summary>Perencanaan (berkode)</summary>
+<p><b>Untuk apa:</b> menyusun kerangka penelitian dari variabelmu.</p>
+<p><b>Cara pakai:</b> pilih jenjang dan pendekatan, isi variabel X dan Y (M dan Z boleh kosong), objek, lokasi, dan bidang. Klik <b>Susun perencanaan</b>.</p>
+<p><b>Hasil:</b> kerangka, hipotesis H0 sampai H5, teori yang bisa dipertimbangkan, metode, peta gap dari penelitian terdahulu, diagram, dan sumber data resmi. Klik <b>Susun 3 opsi judul</b> untuk tiga contoh judul.</p>
+</details>
+
+<details><summary>Analisis (berkode)</summary>
+<p><b>Untuk apa:</b> membaca hasil olah datamu dan menyusun draf pembahasan.</p>
+<p><b>Cara pakai:</b> pilih pendekatan, isi nilai hasil dengan format kunci | nilai, lalu isi rumusan masalah. Klik <b>Susun analisis dan pembahasan</b>.</p>
+<p><b>Hasil:</b> penilaian setiap nilai terhadap ambang batas, keputusan hipotesis, dan draf pembahasan, kesimpulan, batasan, serta saran.</p>
+</details>
+
+<details><summary>Instrumen (berkode)</summary>
+<p><b>Untuk apa:</b> menyiapkan instrumen penelitian dan mengecek kualitasnya.</p>
+<p><b>Cara pakai:</b> pilih salah satu alat, isi datanya, lalu klik tombol yang sesuai.</p>
+<p><b>Hasil:</b> ukuran sampel minimal, tabel kisi-kisi dengan draf butir, nilai Aiken's V per butir, nilai Cronbach alpha, dan daftar repositori instrumen gratis.</p>
+</details>
+</section>
 <section class="sheet tool" id="sitasi">
 <p class="note">Tempel daftar pustaka dengan gaya APA 7, satu entri per baris. Aplikasi memeriksa format dan memberi saran perbaikan.</p>
 <label for="dp">Daftar pustaka, satu entri per baris</label>
@@ -310,7 +410,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.15);o
 </section>
 
 <section class="sheet" id="bimbingan">
-<p class="note">Mau bimbingan draf skripsi atau tesis? Konsultasi langsung lewat WhatsApp.</p><ul style="margin:10px 0 0;padding-left:18px;color:#334155;font-size:15px"><li>Konsultasi 30 menit: <b>mulai Rp 50.000</b></li><li>Satu pertanyaan: <b>Rp 5.000 sampai Rp 10.000</b>, tergantung jenis pertanyaan</li></ul>
+<p class="note">Mau bimbingan draf skripsi atau tesis? Konsultasi langsung lewat WhatsApp.</p><ul style="margin:10px 0 0;padding-left:18px;color:#334155;font-size:15px"><li>Satu pertanyaan: <b>Rp 5.000 sampai Rp 10.000</b>, tergantung jenis pertanyaan</li></ul>
 <div class="row"><a class="wa" id="wa-bimbingan" href="#">Chat WhatsApp untuk bimbingan</a></div>
 </section>
 
@@ -414,7 +514,7 @@ $('#wa-plan').href=WA_LINK();
 $('#daftar-btn').href=FORM1_URL||WA_LINK();
 if(FORM1_URL)$('#daftar-btn').target='_blank';
 $('#wa-bimbingan').href=WA_BIMBINGAN;
-$('#plan-btn').onclick=e=>{e.preventDefault();$('#plan').hidden=!$('#plan').hidden};
+$('#plan-btn').onclick=e=>{e.preventDefault();const p=$('#plan');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'})};
 
 $$('[role=tab]').forEach(b=>b.onclick=()=>{
   $$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -1554,7 +1654,7 @@ const KONSULTASI_BANK=[
    "revisi",
    "dosen"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -1728,7 +1828,7 @@ const KONSULTASI_BANK=[
    "masalah",
    "dosen"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -1856,7 +1956,7 @@ const KONSULTASI_BANK=[
    "umum",
    "dosen"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -1985,7 +2085,7 @@ const KONSULTASI_BANK=[
    "rumusan",
    "dosen"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -2091,7 +2191,7 @@ const KONSULTASI_BANK=[
    "tidak sesuai",
    "ditolak"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -2192,7 +2292,7 @@ const KONSULTASI_BANK=[
    "luas",
    "generalisasi"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -2204,7 +2304,7 @@ const KONSULTASI_BANK=[
    "kontribusi",
    "dosen"
   ],
-  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: konsultasi 30 menit mulai Rp 50.000, satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
+  "jawab": "Pertanyaan ini bergantung pada tulisan dan arahan dosen pembimbing Anda, sehingga perlu dibahas langsung. Konsultasikan ke WhatsApp. Biaya: satu pertanyaan Rp 5.000 sampai Rp 10.000 tergantung jenis pertanyaan.",
   "langkah": "Siapkan bagian yang dipertanyakan dan catatan dari dosen, lalu kirim ke WhatsApp.",
   "wa": true
  },
@@ -3216,6 +3316,29 @@ setInterval(cekAlarm,15000);cekAlarm();
     else{$('#out-aktivasi').innerHTML=fb('warn',r.pesan);cabutJikaTidakSah(r.pesan)}
     tampilStatus();
   }catch(e){/* offline: pakai data yang tersimpan */}
+})();
+
+// ---------- banner panduan untuk pengguna baru ----------
+(function(){
+  let sudah=false; try{sudah=localStorage.getItem('panduanPaham')==='1'}catch(e){}
+  if(!sudah) $('#banner-panduan').hidden=false;
+  $('#buka-panduan').onclick=e=>{e.preventDefault();document.querySelector('[data-tab="panduan"]').click();$('#banner-panduan').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
+  $('#sudah-paham').onclick=e=>{e.preventDefault();try{localStorage.setItem('panduanPaham','1')}catch(err){};$('#banner-panduan').hidden=true};
+})();
+
+// ---------- unduh buku panduan (PDF) ----------
+(function(){
+  const PDF='Buku_Panduan_Teman_Skripsi_Tesis.pdf';
+  function unduh(e,idPesan){
+    e.preventDefault();
+    const pesan=$('#'+idPesan);
+    pesan.hidden=true;
+    fetch(PDF,{method:'HEAD',cache:'no-store'})
+      .then(r=>{ if(!r.ok) throw new Error('tidak ada'); const a=document.createElement('a'); a.href=PDF; a.download=PDF; document.body.appendChild(a); a.click(); a.remove(); })
+      .catch(()=>{ pesan.hidden=false; pesan.textContent='Buku panduan belum tersedia saat ini. Coba lagi nanti, atau hubungi kami lewat WhatsApp.'; });
+  }
+  $('#unduh-panduan').onclick=e=>unduh(e,'pesan-unduh-panduan');
+  $('#unduh-banner').onclick=e=>unduh(e,'pesan-unduh-banner');
 })();
 </script>
 </body>
